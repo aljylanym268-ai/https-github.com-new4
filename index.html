@@ -1,0 +1,1201 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق محمد سعد الصوتي المتطور</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --primary-light: #786dff;
+            --primary-dark: #5649c9;
+            --secondary-color: #a29bfe;
+            --accent-color: #fd79a8;
+            --accent-light: #ff8db8;
+            --accent-dark: #e6679e;
+            --light-color: #f8f9fa;
+            --dark-color: #2d3436;
+            --success-color: #00b894;
+            --warning-color: #fdcb6e;
+            --danger-color: #d63031;
+            --gray-light: #dfe6e9;
+            --gray: #b2bec3;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --main-gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            --accent-gradient: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--main-gradient);
+            color: var(--dark-color);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.98);
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        header {
+            background: var(--main-gradient);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+            transform: rotate(30deg);
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .app-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+            background: var(--accent-gradient);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 800;
+        }
+        
+        .app-description {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 600;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+        }
+        
+        @media (min-width: 1200px) {
+            .main-content {
+                flex-direction: row;
+            }
+        }
+        
+        .sidebar {
+            flex: 1;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sidebar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            opacity: 0.1;
+            transform: translate(30%, 30%);
+        }
+        
+        @media (min-width: 1200px) {
+            .sidebar {
+                margin-bottom: 0;
+                margin-left: 30px;
+                max-width: 400px;
+            }
+        }
+        
+        .notes-container {
+            flex: 4;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid var(--gray-light);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+        }
+        
+        textarea {
+            min-height: 200px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        
+        button {
+            background: var(--main-gradient);
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        button i {
+            margin-left: 10px;
+            font-size: 1.3rem;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .btn-delete {
+            background: var(--danger-color);
+        }
+        
+        .btn-delete:hover {
+            background: #e84118;
+        }
+        
+        .btn-read {
+            background: var(--success-color);
+        }
+        
+        .btn-read:hover {
+            background: #00d8a4;
+        }
+        
+        .btn-edit {
+            background: var(--warning-color);
+            color: var(--text-dark);
+        }
+        
+        .btn-edit:hover {
+            background: #ffeaa7;
+        }
+        
+        .search-box {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .search-box input {
+            padding-left: 60px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 1.5rem;
+        }
+        
+        .notes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        @media (min-width: 768px) {
+            .notes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1400px) {
+            .notes-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .note-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            padding: 30px;
+            transition: all 0.3s;
+            border-top: 5px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .note-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .note-card.personal { border-top-color: #6c5ce7; }
+        .note-card.work { border-top-color: #00b894; }
+        .note-card.ideas { border-top-color: #fdcb6e; }
+        .note-card.shopping { border-top-color: #fd79a8; }
+        .note-card.health { border-top-color: #0984e3; }
+        .note-card.other { border-top-color: #636e72; }
+        
+        .note-title {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+        
+        .note-category {
+            display: inline-block;
+            background: var(--main-gradient);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .note-content {
+            margin-bottom: 25px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+        
+        .note-date {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .note-date i {
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .note-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        
+        .note-actions button {
+            flex: 1;
+            margin: 0;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--text-light);
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            color: var(--gray-light);
+            opacity: 0.7;
+        }
+        
+        .empty-state h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--gray);
+            font-weight: 700;
+        }
+        
+        .empty-state p {
+            font-size: 1.2rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 20px 30px;
+            background: var(--success-color);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            max-width: 400px;
+        }
+        
+        .notification i {
+            margin-left: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .notification.error {
+            background: var(--danger-color);
+        }
+        
+        .notification.warning {
+            background: var(--warning-color);
+            color: var(--text-dark);
+        }
+        
+        .category-filter {
+            margin-bottom: 25px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-20 {
+            margin-top: 20px;
+        }
+        
+        .speech-controls {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .speech-controls h3 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .voice-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .voice-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background: var(--light-color);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .voice-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .voice-option.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+        
+        .voice-option i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .voice-option-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            min-width: 120px;
+        }
+        
+        .voice-settings {
+            background: var(--light-color);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+        
+        .setting-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .setting-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .setting-value {
+            font-weight: 700;
+            color: var(--primary-color);
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        input[type="range"] {
+            flex: 1;
+            margin: 0 15px;
+            height: 8px;
+            -webkit-appearance: none;
+            background: var(--gray-light);
+            border-radius: 10px;
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 180px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+        
+        .export-options {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .theme-switcher {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            backdrop-filter: blur(5px);
+        }
+        
+        .theme-switcher i {
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        /* Dark theme */
+        .dark-theme {
+            --primary-color: #786dff;
+            --primary-dark: #5e54cc;
+            --secondary-color: #9087ff;
+            --light-color: #2d3436;
+            --dark-color: #f8f9fa;
+            --text-dark: #f8f9fa;
+            --text-light: #b2bec3;
+            --gray-light: #636e72;
+            --gray: #b2bec3;
+        }
+        
+        .dark-theme .container {
+            background-color: rgba(45, 52, 54, 0.95);
+        }
+        
+        .dark-theme .sidebar,
+        .dark-theme .speech-controls,
+        .dark-theme .note-card,
+        .dark-theme .stat-box {
+            background-color: #343d3f;
+            color: var(--dark-color);
+        }
+        
+        .dark-theme input,
+        .dark-theme select,
+        .dark-theme textarea {
+            background-color: #2d3436;
+            color: var(--dark-color);
+            border-color: #636e72;
+        }
+        
+        .dark-theme .voice-settings {
+            background-color: #2d3436;
+        }
+        
+        .dark-theme .voice-option:not(.active) {
+            background-color: #2d3436;
+            color: var(--dark-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="theme-switcher" id="theme-switcher">
+            <i class="fas fa-moon"></i>
+        </div>
+        
+        <header>
+            <div class="header-content">
+                <div>
+                    <div class="app-icon">
+                        <i class="fas fa-notes-medical"></i>
+                    </div>
+                    <h1>ملاحظاتي الصوتية   صلي علي النبي </h1>
+                    <p class="app-description">دون ملاحظاتك  محمد سعد اليومية واستمع إليها بأصوات متعددة ومميزة</p>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="notes-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-input" placeholder="ابحث في ملاحظاتك...">
+                </div>
+                
+                <div class="category-filter">
+                    <select id="category-filter">
+                        <option value="all">جميع الفئات</option>
+                        <option value="personal">شخصية</option>
+                        <option value="work">عمل</option>
+                        <option value="ideas">أفكار</option>
+                        <option value="shopping">تسوق</option>
+                        <option value="health">عامة</option>
+                        <option value="other">أروابط أخرى</option>
+                    </select>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-label">عدد الملاحظات</div>
+                        <div class="stat-value" id="total-notes">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">المسموعة اليوم</div>
+                        <div class="stat-value" id="read-today">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">أطول ملاحظة</div>
+                        <div class="stat-value" id="longest-note">0</div>
+                        <div class="stat-label">كلمة</div>
+                    </div>
+                </div>
+                
+                <div class="notes-grid" id="notes-container">
+                    <!-- سيتم ملء هذا القسم بالملاحظات عبر JavaScript -->
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <h2 class="text-center"><i class="fas fa-plus-circle"></i> إضافة ملاحظة جديدة</h2>
+                <form id="note-form">
+                    <div class="form-group">
+                        <label for="note-title">عنوان الملاحظة</label>
+                        <input type="text" id="note-title" required placeholder="اكتب عنواناً للملاحظة">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="note-category">الفئة</label>
+                        <select id="note-category" required>
+                            <option value="personal">شخصية</option>
+                            <option value="work">عمل</option>
+                            <option value="ideas">أفكار</option>
+                            <option value="shopping">تسوق</option>
+                            <option value="health">صحة</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="note-content">المحتوى</label>
+                        <textarea id="note-content" required placeholder="اكتب ملاحظاتك هنا..."></textarea>
+                    </div>
+                    
+                    <button type="submit"><i class="fas fa-plus-circle"></i> إضافة الملاحظة</button>
+                </form>
+                
+                <div class="export-options">
+                    <button class="btn-edit" id="export-notes"><i class="fas fa-file-export"></i> تصدير</button>
+                    <button class="btn-edit" id="import-notes"><i class="fas fa-file-import"></i> استيراد</button>
+                </div>
+                
+                <div class="speech-controls">
+                    <h3><i class="fas fa-microphone-alt"></i> قارئ النصوص المتطور</h3>
+                    <p>اختر صوتاً من الأصوات المتاحة واستمع إلى ملاحظاتك</p>
+                    
+                    <div class="voice-options">
+                        <div class="voice-option active" data-voice="arabic-male">
+                            <i class="fas fa-user"></i>
+                            <span>صوت عربي رجالي</span>
+                            <div class="voice-option-name">عمر</div>
+                        </div>
+                        <div class="voice-option" data-voice="arabic-female">
+                            <i class="fas fa-user-female"></i>
+                            <span>صوت عربي نسائي</span>
+                            <div class="voice-option-name">سارة</div>
+                        </div>
+                        <div class="voice-option" data-voice="english-male">
+                            <i class="fas fa-user-tie"></i>
+                            <span>صوت إنجليزي</span>
+                            <div class="voice-option-name">David</div>
+                        </div>
+                        <div class="voice-option" data-voice="english-female">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>صوت إنجليزية</span>
+                            <div class="voice-option-name">Emma</div>
+                        </div>
+                    </div>
+                    
+                    <div class="voice-settings">
+                        <div class="setting-group">
+                            <span class="setting-label">سرعة القراءة</span>
+                            <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+                            <span class="setting-value" id="rate-value">1</span>
+                        </div>
+                        <div class="setting-group">
+                            <span class="setting-label">نبرة الصوت</span>
+                            <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
+                            <span class="setting-value" id="pitch-value">1</span>
+                        </div>
+                        <div class="setting-group">
+                            <span class="setting-label">مستوى الصوت</span>
+                            <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+                            <span class="setting-value" id="volume-value">1</span>
+                        </div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button class="control-btn btn-read" id="play-btn"><i class="fas fa-play"></i> تشغيل</button>
+                        <button class="control-btn btn-read" id="pause-btn"><i class="fas fa-pause"></i> إيقاف</button>
+                        <button class="control-btn btn-read" id="resume-btn"><i class="fas fa-play"></i> استئناف</button>
+                        <button class="control-btn btn-delete" id="stop-btn"><i class="fas fa-stop"></i> إيقاف</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>تم حفظ الملاحظة بنجاح!</span>
+    </div>
+    
+    <input type="file" id="import-file" accept=".json" style="display: none;">
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // العناصر الرئيسية
+            const noteForm = document.getElementById('note-form');
+            const notesContainer = document.getElementById('notes-container');
+            const searchInput = document.getElementById('search-input');
+            const categoryFilter = document.getElementById('category-filter');
+            const notification = document.getElementById('notification');
+            const voiceOptions = document.querySelectorAll('.voice-option');
+            const themeSwitcher = document.getElementById('theme-switcher');
+            const exportBtn = document.getElementById('export-notes');
+            const importBtn = document.getElementById('import-notes');
+            const importFile = document.getElementById('import-file');
+            
+            // عناصر التحكم بالصوت
+            const playBtn = document.getElementById('play-btn');
+            const pauseBtn = document.getElementById('pause-btn');
+            const resumeBtn = document.getElementById('resume-btn');
+            const stopBtn = document.getElementById('stop-btn');
+            
+            // عناصر إعدادات الصوت
+            const rateInput = document.getElementById('rate');
+            const pitchInput = document.getElementById('pitch');
+            const volumeInput = document.getElementById('volume');
+            const rateValue = document.getElementById('rate-value');
+            const pitchValue = document.getElementById('pitch-value');
+            const volumeValue = document.getElementById('volume-value');
+            
+            // عناصر الإحصائيات
+            const totalNotesEl = document.getElementById('total-notes');
+            const readTodayEl = document.getElementById('read-today');
+            const longestNoteEl = document.getElementById('longest-note');
+            
+            // متغيرات الصوت
+            let speech = null;
+            let selectedVoice = 'arabic-male';
+            let currentNoteIndex = null;
+            
+            // مصفوفة تخزين الملاحظات
+            let notes = JSON.parse(localStorage.getItem('voice-notes')) || [];
+            let stats = JSON.parse(localStorage.getItem('voice-notes-stats')) || {
+                total: 0,
+                readToday: 0,
+                longestNote: 0,
+                lastReadDate: null
+            };
+            
+            // تحديث الإحصائيات
+            function updateStats() {
+                totalNotesEl.textContent = notes.length;
+                
+                // التحقق إذا كان اليوم هو نفس اليوم الأخير للقراءة
+                const today = new Date().toDateString();
+                if (stats.lastReadDate !== today) {
+                    stats.readToday = 0;
+                    stats.lastReadDate = today;
+                }
+                
+                readTodayEl.textContent = stats.readToday;
+                
+                // البحث عن أطول ملاحظة
+                let longest = 0;
+                notes.forEach(note => {
+                    const wordCount = note.content.split(/\s+/).length;
+                    if (wordCount > longest) longest = wordCount;
+                });
+                
+                stats.longestNote = longest;
+                longestNoteEl.textContent = longest;
+                
+                // حفظ الإحصائيات
+                localStorage.setItem('voice-notes-stats', JSON.stringify(stats));
+            }
+            
+            // عرض الإشعار
+            function showNotification(message, type = 'success') {
+                notification.querySelector('span').textContent = message;
+                notification.className = 'notification show';
+                
+                if (type === 'error') {
+                    notification.classList.add('error');
+                } else if (type === 'warning') {
+                    notification.classList.add('warning');
+                }
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // حفظ الملاحظات في localStorage
+            function saveNotes() {
+                localStorage.setItem('voice-notes', JSON.stringify(notes));
+                updateStats();
+            }
+            
+            // عرض الملاحظات
+            function displayNotes() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const category = categoryFilter.value;
+                
+                const filteredNotes = notes.filter(note => {
+                    const matchesSearch = note.title.toLowerCase().includes(searchTerm) || 
+                                         note.content.toLowerCase().includes(searchTerm);
+                    const matchesCategory = category === 'all' || note.category === category;
+                    return matchesSearch && matchesCategory;
+                });
+                
+                notesContainer.innerHTML = '';
+                
+                if (filteredNotes.length === 0) {
+                    notesContainer.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-sticky-note"></i>
+                            <h3>لا توجد ملاحظات</h3>
+                            <p>ابدأ بإضافة ملاحظاتك الأولى</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                filteredNotes.forEach((note, index) => {
+                    const categoryNames = {
+                        'personal': 'شخصية',
+                        'work': 'عمل',
+                        'ideas': 'أفكار',
+                        'shopping': 'تسوق',
+                        'health': 'صحة',
+                        'other': 'أخرى'
+                    };
+                    
+                    const originalIndex = notes.findIndex(n => n.id === note.id);
+                    
+                    const noteElement = document.createElement('div');
+                    noteElement.classList.add('note-card', note.category);
+                    noteElement.innerHTML = `
+                        <h3 class="note-title">${note.title}</h3>
+                        <span class="note-category">${categoryNames[note.category]}</span>
+                        <p class="note-content">${note.content}</p>
+                        <p class="note-date"><i class="fas fa-calendar-alt"></i> ${new Date(note.date).toLocaleString('ar-SA')}</p>
+                        <div class="note-actions">
+                            <button class="btn-read" onclick="readNote(${originalIndex})"><i class="fas fa-volume-up"></i> قراءة</button>
+                            <button class="btn-edit" onclick="editNote(${originalIndex})"><i class="fas fa-edit"></i> تعديل</button>
+                            <button class="btn-delete" onclick="deleteNote(${originalIndex})"><i class="fas fa-trash"></i> حذف</button>
+                        </div>
+                    `;
+                    notesContainer.appendChild(noteElement);
+                });
+            }
+            
+            // إنشاء معرف فريد للملاحظة
+            function generateId() {
+                return Date.now().toString(36) + Math.random().toString(36).substr(2);
+            }
+            
+            // إضافة ملاحظة جديدة
+            noteForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const title = document.getElementById('note-title').value;
+                const category = document.getElementById('note-category').value;
+                const content = document.getElementById('note-content').value;
+                
+                const newNote = {
+                    id: generateId(),
+                    title,
+                    category,
+                    content,
+                    date: new Date().toISOString()
+                };
+                
+                notes.push(newNote);
+                saveNotes();
+                displayNotes();
+                
+                noteForm.reset();
+                showNotification('تم إضافة الملاحظة بنجاح!');
+            });
+            
+            // حذف ملاحظة
+            window.deleteNote = function(index) {
+                if (confirm('هل أنت متأكد من أنك تريد حذف هذه الملاحظة؟')) {
+                    notes.splice(index, 1);
+                    saveNotes();
+                    displayNotes();
+                    showNotification('تم حذف الملاحظة بنجاح!');
+                }
+            };
+            
+            // تعديل ملاحظة
+            window.editNote = function(index) {
+                const note = notes[index];
+                
+                document.getElementById('note-title').value = note.title;
+                document.getElementById('note-category').value = note.category;
+                document.getElementById('note-content').value = note.content;
+                
+                notes.splice(index, 1);
+                saveNotes();
+                displayNotes();
+                
+                showNotification('يمكنك الآن تعديل الملاحظة', 'warning');
+            };
+            
+            // قراءة الملاحظة
+            window.readNote = function(index) {
+                // إيقاف أي قراءة سابقة
+                if (speech) {
+                    window.speechSynthesis.cancel();
+                }
+                
+                const note = notes[index];
+                const text = `${note.title}. ${note.content}`;
+                
+                speech = new SpeechSynthesisUtterance(text);
+                
+                // تطبيق الإعدادات
+                speech.rate = parseFloat(rateInput.value);
+                speech.pitch = parseFloat(pitchInput.value);
+                speech.volume = parseFloat(volumeInput.value);
+                
+                // تحديد اللغة بناء على الاختيار
+                if (selectedVoice.includes('arabic')) {
+                    speech.lang = 'ar-SA';
+                } else {
+                    speech.lang = 'en-US';
+                }
+                
+                // زيادة عداد القراءات اليومية
+                const today = new Date().toDateString();
+                if (stats.lastReadDate === today) {
+                    stats.readToday++;
+                } else {
+                    stats.readToday = 1;
+                    stats.lastReadDate = today;
+                }
+                updateStats();
+                
+                // حفظ الفهرس الحالي للملاحظة
+                currentNoteIndex = index;
+                
+                window.speechSynthesis.speak(speech);
+                showNotification('جاري قراءة الملاحظة...');
+            };
+            
+            // تشغيل القراءة
+            playBtn.addEventListener('click', function() {
+                if (currentNoteIndex !== null) {
+                    readNote(currentNoteIndex);
+                } else if (notes.length > 0) {
+                    readNote(0);
+                } else {
+                    showNotification('لا توجد ملاحظات للقراءة', 'error');
+                }
+            });
+            
+            // التحكم في القراءة
+            pauseBtn.addEventListener('click', function() {
+                if (window.speechSynthesis.speaking) {
+                    window.speechSynthesis.pause();
+                    showNotification('تم إيقاف القراءة مؤقتاً');
+                }
+            });
+            
+            resumeBtn.addEventListener('click', function() {
+                if (window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
+                    showNotification('استئناف القراءة');
+                }
+            });
+            
+            stopBtn.addEventListener('click', function() {
+                window.speechSynthesis.cancel();
+                showNotification('تم إيقاف القراءة');
+            });
+            
+            // تغيير صوت القارئ
+            voiceOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    voiceOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedVoice = this.dataset.voice;
+                    showNotification(`تم اختيار الصوت: ${this.querySelector('.voice-option-name').textContent}`);
+                });
+            });
+            
+            // تحديث قيم إعدادات الصوت
+            rateInput.addEventListener('input', function() {
+                rateValue.textContent = this.value;
+            });
+            
+            pitchInput.addEventListener('input', function() {
+                pitchValue.textContent = this.value;
+            });
+            
+            volumeInput.addEventListener('input', function() {
+                volumeValue.textContent = this.value;
+            });
+            
+            // تبديل الوضع الليلي
+            themeSwitcher.addEventListener('click', function() {
+                document.body.classList.toggle('dark-theme');
+                const icon = themeSwitcher.querySelector('i');
+                
+                if (document.body.classList.contains('dark-theme')) {
+                    icon.className = 'fas fa-sun';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    icon.className = 'fas fa-moon';
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // تصدير الملاحظات
+            exportBtn.addEventListener('click', function() {
+                const dataStr = JSON.stringify(notes);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                
+                const exportFileDefaultName = 'ملاحظاتي.json';
+                
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileDefaultName);
+                linkElement.click();
+                
+                showNotification('تم تصدير الملاحظات بنجاح');
+            });
+            
+            // استيراد الملاحظات
+            importBtn.addEventListener('click', function() {
+                importFile.click();
+            });
+            
+            importFile.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const importedNotes = JSON.parse(e.target.result);
+                        if (Array.isArray(importedNotes)) {
+                            notes = [...notes, ...importedNotes];
+                            saveNotes();
+                            displayNotes();
+                            showNotification('تم استيراد الملاحظات بنجاح');
+                        } else {
+                            showNotification('ملف غير صالح', 'error');
+                        }
+                    } catch (error) {
+                        showNotification('خطأ في استيراد الملف', 'error');
+                    }
+                };
+                reader.readAsText(file);
+            });
+            
+            // تحميل الأصوات المتاحة عند بدء التحميل
+            window.speechSynthesis.onvoiceschanged = function() {
+                const voices = window.speechSynthesis.getVoices();
+                console.log('الأصوات المتاحة:', voices);
+            };
+            
+            // البحث والتصفية
+            searchInput.addEventListener('input', displayNotes);
+            categoryFilter.addEventListener('change', displayNotes);
+            
+            // التحقق من الوضع المخزن
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                themeSwitcher.querySelector('i').className = 'fas fa-sun';
+            }
+            
+            // العرض الأولي للملاحظات
+            displayNotes();
+            updateStats();
+        });
+    </script>
+</body>
+</html>
